@@ -1,8 +1,3 @@
-# Game Metadata
-GAME_ID = "0022400002"
-
-
-
 import logging
 from typing import Any, Dict, List, Optional, Set, Tuple
 

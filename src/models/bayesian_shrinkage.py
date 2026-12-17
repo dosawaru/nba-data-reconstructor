@@ -99,28 +99,3 @@ class BayesianShrinkage:
 
         joblib.dump(export_payload, output_path)
         logger.info(f"Exported priors to {output_path}")
-
-if __name__ == "__main__":
-    RF_MODEL_PATH = Path("models/weights/baseline_rf_model.joblib")
-    PRIORS_PATH = Path("models/weights/bayesian_shrinkage_priors.joblib")
-
-    np.random.seed(42)
-    sample_size = 5
-
-    mock_lineups = pd.DataFrame({
-        "lineup_player_ids": [f"lineup_{i}" for i in range(sample_size)],
-        "total_possessions": [5, 45, 120, 500, 1200],
-        "net_rating": [+24.0, -18.0, +8.5, +4.2, +3.1]
-    })
-
-    mock_features = np.array([
-        [112.5, 99.0, 5.2],
-        [116.0, 101.5, -3.0],
-        [110.0, 96.0, 0.0],
-        [114.5, 98.0, 1.5],
-        [108.0, 97.2, 0.0]
-    ])
-
-    engine = BayesianShrinkage(rf_model_path=RF_MODEL_PATH)
-    shrunk_results = engine.regularize_lineups(mock_lineups, mock_features)
-    engine.export_priors(shrunk_results, PRIORS_PATH)

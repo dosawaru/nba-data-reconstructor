@@ -23,7 +23,6 @@ logger = logging.getLogger(__name__)
 @dataclass
 class EvaluationConfig:
     home_court_advantage: float = 2.45        # Net rating boost per 100 possessions
-    default_game_pace: float = 98.5           # League baseline possessions per 48 mins
 
 @dataclass
 class EvaluationReport:
