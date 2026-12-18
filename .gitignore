@@ -36,3 +36,4 @@ data/
 .idea/
 *.swp
 *.swo
+.cursor/
