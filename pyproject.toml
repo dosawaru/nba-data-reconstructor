@@ -29,7 +29,7 @@ api = [
 ]
 dev = [
     "pytest>=8.0",
-    "httpx2",
+    "httpx",
 ]
 
 [tool.setuptools.packages.find]
